@@ -5,7 +5,20 @@
     "type": "manual",
     "hint": "Install opencode separately; this repo only manages its config."
   },
-  "sync": [],
+  "sync": [
+    {
+      "from": "config/opencode.json",
+      "to": "~/.config/opencode/opencode.json"
+    },
+    {
+      "from": "config/oh-my-opencode-slim.json",
+      "to": "~/.config/opencode/oh-my-opencode-slim.json"
+    },
+    {
+      "from": "config/cli.json",
+      "to": "~/.config/opencode/cli.json"
+    }
+  ],
   "skills": {
     "target": "~/.config/opencode/skills",
     "include": ["*"],
