@@ -56,6 +56,29 @@ for name in $(tool_names); do
   done < <(jq -r '.sync[] | [.from, .to] | @tsv' "$manifest")
 done
 
+log "skill links"
+for name in $(tool_names); do
+  manifest="$TOOLS_DIR/$name/tool.json"
+  [ -f "$manifest" ] || continue
+  target="$(jq -r '.skills.target // empty' "$manifest")"
+  [ -n "$target" ] || continue
+  tdir="$(expand_path "$target")"
+  [ -d "$tdir" ] || continue
+  for l in "$tdir"/*; do
+    [ -L "$l" ] || continue
+    resolved="$(readlink -f "$l")"
+    case "$resolved" in
+      "$SKILLS_DIR"/*)
+        if [ -e "$resolved" ]; then
+          note "$l -> ${resolved#"$ROOT"/}"
+        else
+          bad "$l is a broken link into skills/"
+        fi
+        ;;
+    esac
+  done
+done
+
 if [ "$problems" -eq 0 ]; then
   log "doctor: OK"
 else

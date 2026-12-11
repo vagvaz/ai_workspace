@@ -1,26 +1,25 @@
 #!/usr/bin/env bash
-# Refresh vendored skills from upstream, then sync configs into $HOME.
-# Sync stays dry-run unless --apply is passed.
+# Full update: pull repo -> refresh skills from upstream -> commit+push.
+# Installing onto the machine is a separate step (pipelines/install.sh).
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib/common.sh"
 
-APPLY=0
 case "${1:-}" in
-  --apply) APPLY=1 ;;
   -h|--help) sed -n '2,4p' "$0"; exit 0 ;;
   "") ;;
-  *) die "unknown argument: $1 (use --apply)" ;;
+  *) die "unknown argument: $1" ;;
 esac
 
-log "== fetching skills"
+log "== pull"
+"$ROOT/pipelines/pull.sh"
+
+log "== fetch skills from upstream"
 "$ROOT/pipelines/fetch-skills.sh"
 
-log "== syncing tools"
-if [ "$APPLY" -eq 1 ]; then
-  "$ROOT/pipelines/sync.sh" --apply
-else
-  "$ROOT/pipelines/sync.sh"
-fi
+log "== publish"
+"$ROOT/pipelines/publish.sh"
 
 log "== doctor"
 "$ROOT/scripts/doctor.sh" || true
+
+log "repo updated. Run pipelines/install.sh --apply to apply it to this machine."

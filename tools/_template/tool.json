@@ -11,5 +11,10 @@
       "from": "config/example.json",
       "to": "~/.config/example/config.json"
     }
-  ]
+  ],
+  "skills": {
+    "target": "~/.config/example/skills",
+    "include": ["*"],
+    "exclude": []
+  }
 }

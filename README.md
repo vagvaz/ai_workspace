@@ -44,14 +44,30 @@ scripts/doctor.sh
 
 ## Pipelines
 
-| Script                  | Does                                                        |
-| ----------------------- | ----------------------------------------------------------- |
-| `pipelines/sync.sh`     | repo -> `$HOME` symlinks. Dry-run unless `--apply`.         |
-| `pipelines/fetch-skills.sh` | upstream -> `skills/`, updates `lock/skills.lock.json`. |
-| `pipelines/update.sh`   | fetch skills, then sync. Reports what changed.              |
+| Script                      | Direction            | Does                                                        |
+| --------------------------- | -------------------- | ----------------------------------------------------------- |
+| `pipelines/install.sh`      | repo -> machine      | Link tool configs + all vendored skills. Dry-run unless `--apply`. |
+| `pipelines/pull.sh`         | origin -> checkout   | Fast-forward pull; refuses on a dirty tree.                 |
+| `pipelines/fetch-skills.sh` | upstream -> repo     | Re-vendor skills at latest `ref`, rewrite `lock/skills.lock.json`. |
+| `pipelines/publish.sh`      | checkout -> origin   | Commit changed skills/lock, push to origin.                 |
+| `pipelines/update.sh`       | all of the above     | pull -> fetch -> publish. Never installs.                   |
 
-Sync never silently overwrites: an existing non-symlink target is moved to
-`<target>.bak.<timestamp>` first.
+Typical flows:
+
+```bash
+# apply the repo to this machine
+pipelines/install.sh --apply
+
+# pull upstream skill changes into the repo and push them
+pipelines/update.sh
+
+# get this machine to match the repo at its newest state
+pipelines/pull.sh && pipelines/install.sh --apply
+```
+
+Install never silently overwrites: an existing non-symlink target is moved to
+`${XDG_STATE_HOME:-~/.local/state}/ai_workspace/backups/<timestamp>/` (outside
+any directory a tool scans), then replaced by a symlink.
 
 ## Design rules
 
@@ -62,3 +78,6 @@ Sync never silently overwrites: an existing non-symlink target is moved to
 - **Adding a tool is a directory**, not a pipeline edit. See
   `docs/ADDING-A-TOOL.md`.
 - **Dry-run by default** for anything that touches `$HOME`.
+- **`sources/skills.json` is the source of truth** for what gets vendored.
+  `SKILLS_INDEX.md` in `~/Projects/ai/vagvaz_skills` was audit input only.
+

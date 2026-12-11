@@ -79,6 +79,15 @@ done
 
 jq --arg ts "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
    '.generatedAt = $ts | .skills = (.skills | to_entries | sort_by(.key) | from_entries)' \
-   "$LOCK_TMP" > "$LOCK_DIR/skills.lock.json"
+   "$LOCK_TMP" > "$TMP/lock.final.json"
 
-log "done: $changed skill(s) changed; lock written."
+if [ -f "$LOCK_DIR/skills.lock.json" ] \
+   && diff -q <(jq -S '.skills' "$LOCK_DIR/skills.lock.json") \
+              <(jq -S '.skills' "$TMP/lock.final.json") >/dev/null; then
+  info "lock unchanged"
+else
+  mv "$TMP/lock.final.json" "$LOCK_DIR/skills.lock.json"
+  info "lock updated"
+fi
+
+log "done: $changed skill(s) changed."

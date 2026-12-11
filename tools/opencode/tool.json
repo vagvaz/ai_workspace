@@ -1,10 +1,14 @@
 {
-  "$schema": "../_template/tool.schema.json",
   "name": "opencode",
   "description": "OpenCode CLI/TUI configuration.",
   "install": {
     "type": "manual",
     "hint": "Install opencode separately; this repo only manages its config."
   },
-  "sync": []
+  "sync": [],
+  "skills": {
+    "target": "~/.config/opencode/skills",
+    "include": ["*"],
+    "exclude": []
+  }
 }

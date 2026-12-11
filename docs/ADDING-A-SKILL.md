@@ -35,5 +35,6 @@ Skills are vendored into `skills/<name>/` and pinned in
 3. Review the diff before committing. Upstream changes should be visible as
    normal file diffs, not opaque blobs.
 
-Skills are intentionally **not** linked into `$HOME` by this repo; per-tool
+`pipelines/install.sh --apply` links vendored skills into each tool's skill
+directory (see the `skills` block in `tools/<name>/tool.json`). Per-tool
 config decides which skill directories a tool loads.

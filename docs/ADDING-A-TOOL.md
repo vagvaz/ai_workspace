@@ -14,6 +14,8 @@ adding one (t3code, piu, ...) is local work.
 
    - `name` must match the directory name.
    - `sync[]` lists repo files -> absolute `$HOME` targets (`~` expands).
+   - `skills.target` links vendored `skills/` into the tool's skill dir;
+     `include`/`exclude` curate the list (`*` = all).
    - `mode` is `symlink` (default) or `copy`.
    - `install` is informational; pipelines never install tools.
 
@@ -23,8 +25,8 @@ adding one (t3code, piu, ...) is local work.
 4. Preview, then apply:
 
    ```bash
-   pipelines/sync.sh
-   pipelines/sync.sh --apply
+   pipelines/install.sh
+   pipelines/install.sh --apply
    scripts/doctor.sh
    ```
 

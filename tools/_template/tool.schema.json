@@ -18,6 +18,25 @@
       },
       "required": ["type"]
     },
+    "skills": {
+      "type": "object",
+      "description": "Link vendored skills/ directories into the tool's skill dir.",
+      "properties": {
+        "target": { "type": "string", "description": "Skill directory; ~ is expanded." },
+        "include": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["*"],
+          "description": "Skill ids to link; * means all."
+        },
+        "exclude": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        }
+      },
+      "required": ["target"]
+    },
     "sync": {
       "type": "array",
       "items": {
