@@ -1,5 +1,230 @@
 {
   "version": 1,
-  "generatedAt": null,
-  "skills": {}
+  "generatedAt": "2026-12-11T14:51:28Z",
+  "skills": {
+    "benchmark-checklist": {
+      "repo": "https://github.com/backnotprop/pstack.git",
+      "ref": "main",
+      "path": "skills/benchmark-checklist",
+      "commit": "67d4f267d4a4c346d75fdfea0a00d278f00f7fbd",
+      "hash": "ad95971e8ed5bd362c751286c26d6f6758aedff1aedbad59c522604b234ed4fe"
+    },
+    "blast-radius": {
+      "repo": "https://github.com/backnotprop/pstack.git",
+      "ref": "main",
+      "path": "skills/blast-radius",
+      "commit": "67d4f267d4a4c346d75fdfea0a00d278f00f7fbd",
+      "hash": "7891549d73a7f30dbf4f72f2855fd11ae8b3cde46f683b6f4e7e6ae1935df42e"
+    },
+    "bro": {
+      "repo": "https://github.com/backnotprop/pstack.git",
+      "ref": "main",
+      "path": "skills/bro",
+      "commit": "67d4f267d4a4c346d75fdfea0a00d278f00f7fbd",
+      "hash": "a2cb652b5c751e9bce1b63b6e1124f373dd0f79cdb6bfd8a5fe65670c6a09271"
+    },
+    "code-review": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/code-review",
+      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "hash": "426a4f4f1b6b482ebcbdc2c3551c35165e1006b2fbb2620bca2c8c5780b764e7"
+    },
+    "codebase-design": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/codebase-design",
+      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "hash": "8de7a6aedd398ad8f30ae37e2ea1443d6b4ff956ebd7a3024876c98eb372938f"
+    },
+    "diagnosing-bugs": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/diagnosing-bugs",
+      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "hash": "4a5a6a4c2468fdea095d2a8eb710400364e781b692a9a314b994c2eefece76ac"
+    },
+    "domain-modeling": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/domain-modeling",
+      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "hash": "776ac9f96373aec47198f7dd05274e1bd62085e5173d7c82073d1c8a1e7faf28"
+    },
+    "grill-me": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/productivity/grill-me",
+      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "hash": "f679af6b0a44678d049d6e5411c45198dfa068d1620a4aa48f80d30ca1f02d38"
+    },
+    "grill-with-docs": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/grill-with-docs",
+      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "hash": "968fea54b3ff7a67942bec52d27666410f197e21df8c0de25779e3c416919786"
+    },
+    "handoff": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/productivity/handoff",
+      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "hash": "b06947eff8b4536c69c60fe00319c857f8d5f80d49f4eb42546631a98e1fdba8"
+    },
+    "how": {
+      "repo": "https://github.com/backnotprop/pstack.git",
+      "ref": "main",
+      "path": "skills/how",
+      "commit": "67d4f267d4a4c346d75fdfea0a00d278f00f7fbd",
+      "hash": "7ee60d37602850914c85a5f032ceede7b96053345f123860f5c10b2dd78a638c"
+    },
+    "improve-codebase-architecture": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/improve-codebase-architecture",
+      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "hash": "e708e29a26cbed0cc4f317f2a9190880ca97a452d84a91edd34cf3db2ca4280a"
+    },
+    "loop-me": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/in-progress/loop-me",
+      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "hash": "1fed9af429a574a2783caa731498c88099eaa152463ac9bff41478e5c3089ab2"
+    },
+    "reframe": {
+      "repo": "https://github.com/backnotprop/pstack.git",
+      "ref": "main",
+      "path": "skills/reframe",
+      "commit": "67d4f267d4a4c346d75fdfea0a00d278f00f7fbd",
+      "hash": "2d4ab7b7086412204ec49c3766706d9b7b0247fd394caed7223869dc6ad6c701"
+    },
+    "research": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/research",
+      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "hash": "8b91ea8464c237ca00f5efdcf7a8d84cd36e66123218b29d57522736b2a03adc"
+    },
+    "retro": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/retro",
+      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "hash": "d2a94c1851b62726965593cca537206a30fa85ebc23af9b6cf10dc1d32ffb50e"
+    },
+    "setup-matt-pocock-skills": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/setup-matt-pocock-skills",
+      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "hash": "d9f7e3a39b854e4a0949e51152579dd4191f726b7607907999892a8719d19662"
+    },
+    "sharpen": {
+      "repo": "https://github.com/backnotprop/pstack.git",
+      "ref": "main",
+      "path": "skills/sharpen",
+      "commit": "67d4f267d4a4c346d75fdfea0a00d278f00f7fbd",
+      "hash": "d515aad247b70f24e6935972eac1cadb12e6bc77de6ec3b98a874894ed0524c3"
+    },
+    "show-me-your-work": {
+      "repo": "https://github.com/backnotprop/pstack.git",
+      "ref": "main",
+      "path": "skills/show-me-your-work",
+      "commit": "67d4f267d4a4c346d75fdfea0a00d278f00f7fbd",
+      "hash": "b1ce6b3f718f88f0d1510c5950ef99c189e16192377eb4b8c231def717052ac3"
+    },
+    "software-factory": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/in-progress/software-factory",
+      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "hash": "4b030211dee84bc2a9710bd0ba6eebee08334600848a81406303fcc8d5111307"
+    },
+    "study": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/productivity/teach",
+      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "hash": "f120f2ebe6f151aafbdcf3667de0ff2885c066c34fbd2b79d70f846409833a2e"
+    },
+    "tdd": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/tdd",
+      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "hash": "42e40d6d263cba95086ac3d8edad6fee570933b0342e2f9e706ee8473e2f8232"
+    },
+    "tdd-bugfix": {
+      "repo": "https://github.com/backnotprop/pstack.git",
+      "ref": "main",
+      "path": "skills/tdd",
+      "commit": "67d4f267d4a4c346d75fdfea0a00d278f00f7fbd",
+      "hash": "744c8819a104e0bc502beaa9783d15aad98eaeb00848c2cdab35677652f17c0e"
+    },
+    "teach": {
+      "repo": "https://github.com/backnotprop/pstack.git",
+      "ref": "main",
+      "path": "skills/teach",
+      "commit": "67d4f267d4a4c346d75fdfea0a00d278f00f7fbd",
+      "hash": "2a8d9d54d5129c8e3bad430cba80b8749353ccb2710827726c6d39963c9a1237"
+    },
+    "to-spec": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/to-spec",
+      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "hash": "816f935d9513a5616566086a2717e1f335c096c51189c55a0ae0cccd3886624f"
+    },
+    "to-tickets": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/to-tickets",
+      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "hash": "9318c26f53470b1dc98ea6bb198ed14b8ae9cc9cf7812a9220abe4ac6075c818"
+    },
+    "triage": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/triage",
+      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "hash": "80b35ec2bdc5dd30bc5150caef5b4993c829e89e99dbc9b63164ac579f4fdc13"
+    },
+    "unslop": {
+      "repo": "https://github.com/backnotprop/pstack.git",
+      "ref": "main",
+      "path": "skills/unslop",
+      "commit": "67d4f267d4a4c346d75fdfea0a00d278f00f7fbd",
+      "hash": "8d22fc4cec237359e8de34a53738885540ff26db5799acbd45e5288d7046631b"
+    },
+    "wayfinder": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/wayfinder",
+      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "hash": "1b5b49a2a09bc93b93d8502cacc9474a742b3a1cc8408a70a391b90b2286756f"
+    },
+    "why": {
+      "repo": "https://github.com/backnotprop/pstack.git",
+      "ref": "main",
+      "path": "skills/why",
+      "commit": "67d4f267d4a4c346d75fdfea0a00d278f00f7fbd",
+      "hash": "f9a6ccf28edc5c895250bfd9fc400fa4242411fe47d85521b2f185525407d89d"
+    },
+    "wizard": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/wizard",
+      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "hash": "13bebadbd3fd87b115760443f1dd3e76886f44c40ba056d353d4d3e132703b58"
+    },
+    "writing-for-agents": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/productivity/writing-for-agents",
+      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "hash": "6ce9e9ee919111f14bdfc9e2810b6945555b5492c3f537e7c64a24fb23eedb4f"
+    }
+  }
 }
