@@ -40,6 +40,9 @@ pipelines/update.sh --apply
 
 # sanity check repo state
 scripts/doctor.sh
+
+# config vs installed vs npm-latest plugin versions
+scripts/plugins-status.sh
 ```
 
 ## Pipelines

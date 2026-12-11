@@ -79,6 +79,13 @@ for name in $(tool_names); do
   done
 done
 
+log "plugins"
+if "$ROOT/scripts/plugins-status.sh" --offline >/dev/null 2>&1; then
+  note "config matches installed plugins"
+else
+  bad "plugin drift (run scripts/plugins-status.sh for details)"
+fi
+
 if [ "$problems" -eq 0 ]; then
   log "doctor: OK"
 else

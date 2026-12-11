@@ -10,12 +10,15 @@ record for what is installed vs enabled.
 
 ## Enabled (in `plugins`)
 
-| Plugin spec | Package version | Upstream |
+Versions read from the live npm cache (`~/.cache/opencode/npm/`); the older
+`~/.cache/opencode/packages/` copies are legacy v1 installs.
+
+| Plugin spec | Live version | Upstream |
 | --- | --- | --- |
-| `opencode-handoff` | 0.5.0 | `joshuadavidthomas/opencode-handoff` |
-| `cc-safety-net` | 1.0.6 | `kenryu42/claude-code-safety-net` |
-| `oh-my-opencode-slim` | 2.0.5 | `alvinunreal/oh-my-opencode-slim` |
-| `opencode-snip@latest` | 1.6.1 | `VincentHardouin/opencode-snip` |
+| `opencode-handoff` | 0.7.0 | `joshuadavidthomas/opencode-handoff` |
+| `cc-safety-net` | 2.9.5 | `kenryu42/claude-code-safety-net` |
+| `oh-my-opencode-slim` | 3.0.9 | `alvinunreal/oh-my-opencode-slim` |
+| `opencode-snip@latest` | 3.0.1 | `VincentHardouin/opencode-snip` |
 | `@chenlongapps/opencode-token-usage@latest` | 0.5.37 | npm only, no repo recorded |
 
 ## Disabled (negative prefix in `plugins`)
@@ -24,31 +27,24 @@ record for what is installed vs enabled.
 | --- | --- | --- |
 | `-opencode.home-memory` | no | disabled and not present on this machine |
 
-## Installed but not enabled
+## Removed
 
-| Package | Version | Upstream |
-| --- | --- | --- |
-| `opencode-mem` | 2.17.3 | `tickernelz/opencode-mem` |
-| `opencode-devcontainers` | 0.3.3 | `athal7/opencode-devcontainers` |
+Deleted on 2026-12-11 at the owner's request, including their npm cache entries:
+`opencode-mem` and `opencode-devcontainers`.
 
-## Stale leftovers
-
-`~/.cache/opencode/packages/` keeps older duplicate installs next to the live
-ones. These are not loaded, only disk usage:
-
-| Directory | Version inside |
-| --- | --- |
-| `cc-safety-net@latest` | 0.8.2 (live: 1.0.6) |
-| `opencode-mem@latest` | 2.13.0 (live: 2.17.3) |
-| `oh-my-opencode-slim@latest` | 2.0.5 (duplicate) |
-| `opencode-handoff@latest` | 0.5.0 (duplicate) |
-| `opencode-devcontainers@latest` | 0.3.3 (duplicate) |
-
-## Removed from the old notes
-
-Not installed on this machine, so dropped from the install list:
+Also dropped from the old notes because they were never installed:
 `opencode-dynamic-context-pruning`, `Opencode-Context-Analysis-Plugin`.
 `web-forager` is an MCP server, not a plugin (see below).
+
+## Drift check
+
+```sh
+scripts/plugins-status.sh            # config vs installed vs npm latest
+scripts/plugins-status.sh --offline  # skip the npm registry lookup
+```
+
+Exit status is non-zero on missing, outdated, or installed-but-unused plugin
+packages. `scripts/doctor.sh` runs the offline variant.
 
 ## Plugin install notes
 
