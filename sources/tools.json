@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "tools": {
+    "opencode": {
+      "source": "https://github.com/sst/opencode",
+      "install": "manual"
+    }
+  }
+}

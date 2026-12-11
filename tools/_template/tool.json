@@ -1,0 +1,15 @@
+{
+  "$schema": "./tool.schema.json",
+  "name": "example",
+  "description": "Template for a new tool. Copy this directory to tools/<name>/.",
+  "install": {
+    "type": "manual",
+    "hint": "How the tool itself is installed, if relevant."
+  },
+  "sync": [
+    {
+      "from": "config/example.json",
+      "to": "~/.config/example/config.json"
+    }
+  ]
+}

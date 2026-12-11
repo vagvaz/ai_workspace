@@ -1,0 +1,43 @@
+# Adding a tool
+
+A tool is a directory. Nothing in the pipelines enumerates known tools, so
+adding one (t3code, piu, ...) is local work.
+
+1. Copy the template.
+
+   ```bash
+   cp -r tools/_template tools/<name>
+   rm tools/_template/tool.schema.json tools/<name>/tool.schema.json
+   ```
+
+2. Edit `tools/<name>/tool.json`:
+
+   - `name` must match the directory name.
+   - `sync[]` lists repo files -> absolute `$HOME` targets (`~` expands).
+   - `mode` is `symlink` (default) or `copy`.
+   - `install` is informational; pipelines never install tools.
+
+3. Put config files under `tools/<name>/config/` and sanitize them (no tokens,
+   no machine-specific auth paths).
+
+4. Preview, then apply:
+
+   ```bash
+   pipelines/sync.sh
+   pipelines/sync.sh --apply
+   scripts/doctor.sh
+   ```
+
+5. Optionally record where the tool comes from in `sources/tools.json`.
+
+## Tool manifest shape
+
+```json
+{
+  "name": "t3code",
+  "install": { "type": "manual", "hint": "..." },
+  "sync": [
+    { "from": "config/settings.json", "to": "~/.config/t3code/settings.json" }
+  ]
+}
+```

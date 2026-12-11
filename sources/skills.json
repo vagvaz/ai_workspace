@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "note": "Upstream skills from ~/Projects/ai/vagvaz_skills/SKILLS_INDEX.md. Local-only skills and overrides (recall, clonedeps, codemap, deepwork, oh-my-opencode-slim, simplify, worktrees) are not vendored yet.",
+  "skills": {
+    "benchmark-checklist": {
+      "repo": "https://github.com/backnotprop/pstack.git",
+      "ref": "main",
+      "path": "skills/benchmark-checklist"
+    },
+    "blast-radius": {
+      "repo": "https://github.com/backnotprop/pstack.git",
+      "ref": "main",
+      "path": "skills/blast-radius"
+    },
+    "bro": {
+      "repo": "https://github.com/backnotprop/pstack.git",
+      "ref": "main",
+      "path": "skills/bro"
+    },
+    "code-review": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/code-review"
+    },
+    "codebase-design": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/codebase-design"
+    },
+    "diagnosing-bugs": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/diagnosing-bugs"
+    },
+    "domain-modeling": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/domain-modeling"
+    },
+    "grill-me": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/productivity/grill-me"
+    },
+    "grill-with-docs": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/grill-with-docs"
+    },
+    "handoff": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/productivity/handoff"
+    },
+    "how": {
+      "repo": "https://github.com/backnotprop/pstack.git",
+      "ref": "main",
+      "path": "skills/how"
+    },
+    "improve-codebase-architecture": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/improve-codebase-architecture"
+    },
+    "loop-me": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/in-progress/loop-me"
+    },
+    "reframe": {
+      "repo": "https://github.com/backnotprop/pstack.git",
+      "ref": "main",
+      "path": "skills/reframe"
+    },
+    "research": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/research"
+    },
+    "retro": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/retro"
+    },
+    "setup-matt-pocock-skills": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/setup-matt-pocock-skills"
+    },
+    "sharpen": {
+      "repo": "https://github.com/backnotprop/pstack.git",
+      "ref": "main",
+      "path": "skills/sharpen"
+    },
+    "show-me-your-work": {
+      "repo": "https://github.com/backnotprop/pstack.git",
+      "ref": "main",
+      "path": "skills/show-me-your-work"
+    },
+    "software-factory": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/in-progress/software-factory"
+    },
+    "study": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/productivity/teach",
+      "note": "upstream name: teach"
+    },
+    "tdd": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/tdd"
+    },
+    "tdd-bugfix": {
+      "repo": "https://github.com/backnotprop/pstack.git",
+      "ref": "main",
+      "path": "skills/tdd",
+      "note": "upstream name: tdd"
+    },
+    "teach": {
+      "repo": "https://github.com/backnotprop/pstack.git",
+      "ref": "main",
+      "path": "skills/teach"
+    },
+    "to-spec": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/to-spec"
+    },
+    "to-tickets": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/to-tickets"
+    },
+    "triage": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/triage"
+    },
+    "unslop": {
+      "repo": "https://github.com/backnotprop/pstack.git",
+      "ref": "main",
+      "path": "skills/unslop"
+    },
+    "wayfinder": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/wayfinder"
+    },
+    "why": {
+      "repo": "https://github.com/backnotprop/pstack.git",
+      "ref": "main",
+      "path": "skills/why"
+    },
+    "wizard": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/engineering/wizard"
+    },
+    "writing-for-agents": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "path": "skills/productivity/writing-for-agents"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+# dependencies / build output
+node_modules/
+dist/
+build/
+*.lock.bak
+
+# secrets and local state
+.env
+.env.*
+auth.json
+credentials.json
+secrets/
+*.secret
+*.pem
+
+# sync backups and editor/tool noise
+*.bak.*
+.DS_Store
+__pycache__/
+.venv/
+.cache/
+*.log
