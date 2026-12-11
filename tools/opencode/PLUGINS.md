@@ -10,8 +10,7 @@ record for what is installed vs enabled.
 
 ## Enabled (in `plugins`)
 
-Versions read from the live npm cache (`~/.cache/opencode/npm/`); the older
-`~/.cache/opencode/packages/` copies are legacy v1 installs.
+Versions read from the live npm cache (`~/.cache/opencode/npm/`).
 
 | Plugin spec | Live version | Upstream |
 | --- | --- | --- |
@@ -20,6 +19,13 @@ Versions read from the live npm cache (`~/.cache/opencode/npm/`); the older
 | `oh-my-opencode-slim` | 3.0.9 | `alvinunreal/oh-my-opencode-slim` |
 | `opencode-snip@latest` | 3.0.1 | `VincentHardouin/opencode-snip` |
 | `@chenlongapps/opencode-token-usage@latest` | 0.5.37 | npm only, no repo recorded |
+
+## Cache layout
+
+- `~/.cache/opencode/npm/` — live v2 plugin installs.
+- `~/.cache/opencode/packages/` — legacy v1 plugin installs were deleted on
+  2026-12-11; only language servers remain (`bash-language-server`, `pyright`,
+  `svelte-language-server`, `yaml-language-server`).
 
 ## Disabled (negative prefix in `plugins`)
 
