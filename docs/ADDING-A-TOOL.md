@@ -17,7 +17,8 @@ adding one (t3code, piu, ...) is local work.
    - `skills.target` links vendored `skills/` into the tool's skill dir;
      `include`/`exclude` curate the list (`*` = all).
    - `mode` is `symlink` (default) or `copy`.
-   - `install` is informational; pipelines never install tools.
+   - `install` is informational, except `command`, which names a pipeline that
+     installs the tool (e.g. `pipelines/install-opencode.sh`).
 
 3. Put config files under `tools/<name>/config/` and sanitize them (no tokens,
    no machine-specific auth paths).

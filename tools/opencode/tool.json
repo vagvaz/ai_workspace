@@ -2,8 +2,9 @@
   "name": "opencode",
   "description": "OpenCode CLI/TUI configuration.",
   "install": {
-    "type": "manual",
-    "hint": "Install opencode separately; this repo only manages its config."
+    "type": "script",
+    "command": "pipelines/install-opencode.sh",
+    "hint": "Installs/updates the v2 CLI from opencode.ai into ~/.opencode/bin."
   },
   "sync": [
     {

@@ -50,6 +50,7 @@ scripts/plugins-status.sh
 | Script                      | Direction            | Does                                                        |
 | --------------------------- | -------------------- | ----------------------------------------------------------- |
 | `pipelines/install.sh`      | repo -> machine      | Link tool configs + all vendored skills. Dry-run unless `--apply`. |
+| `pipelines/install-opencode.sh` | binary install   | Install/update the OpenCode v2 CLI; `--check` to report only. |
 | `pipelines/pull.sh`         | origin -> checkout   | Fast-forward pull; refuses on a dirty tree.                 |
 | `pipelines/fetch-skills.sh` | upstream -> repo     | Re-vendor skills at latest `ref`, rewrite `lock/skills.lock.json`. |
 | `pipelines/publish.sh`      | checkout -> origin   | Commit changed skills/lock, push to origin.                 |
@@ -60,6 +61,10 @@ Typical flows:
 ```bash
 # apply the repo to this machine
 pipelines/install.sh --apply
+
+# install/update the OpenCode binary itself
+pipelines/install-opencode.sh --check
+pipelines/install-opencode.sh
 
 # pull upstream skill changes into the repo and push them
 pipelines/update.sh
