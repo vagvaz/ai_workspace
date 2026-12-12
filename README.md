@@ -4,7 +4,7 @@ Personal workspace for AI tool configuration: tool configs, reusable skills,
 and the pipelines that keep them in sync with their upstream sources.
 
 The repo is intentionally tool-agnostic. Each tool (opencode, claude, codex,
-t3code, piu, ...) is one directory under `tools/`; adding a tool never requires
+...) is one directory under `tools/`; adding a tool never requires
 changing the pipelines.
 
 ## Layout
@@ -25,6 +25,9 @@ parsed with `jq`.
 ## Requirements
 
 `git`, `jq`, `python3`, `rsync`, `sha256sum`.
+
+Missing or outdated (npm/nvm included)? `pipelines/bootstrap-dev-env.sh`
+checks and, with `--apply`, installs them. See `docs/DEVENV.md`.
 
 ## Quickstart
 
@@ -49,8 +52,12 @@ scripts/plugins-status.sh
 
 | Script                      | Direction            | Does                                                        |
 | --------------------------- | -------------------- | ----------------------------------------------------------- |
+| `pipelines/setup.sh`        | machine -> latest    | One command: bootstrap deps, run each tool's installer, link configs + skills, then doctor. Dry-run unless `--apply`. |
 | `pipelines/install.sh`      | repo -> machine      | Link tool configs + all vendored skills. Dry-run unless `--apply`. |
 | `pipelines/install-opencode.sh` | binary install   | Install/update the OpenCode v2 CLI; `--check` to report only. |
+| `pipelines/install-t3code.sh` | binary install   | Install/update the t3 CLI from t3.codes; `--check` to report only. |
+| `pipelines/install-pi.sh`   | binary install     | Install/update the Pi coding agent via npm (needs Node >= 22); `--check` to report only. |
+| `pipelines/bootstrap-dev-env.sh` | machine -> ready | Check/install repo dependencies incl. missing/outdated npm/nvm. Dry-run unless `--apply`. |
 | `pipelines/pull.sh`         | origin -> checkout   | Fast-forward pull; refuses on a dirty tree.                 |
 | `pipelines/fetch-skills.sh` | upstream -> repo     | Re-vendor skills at latest `ref`, rewrite `lock/skills.lock.json`. |
 | `pipelines/publish.sh`      | checkout -> origin   | Commit changed skills/lock, push to origin.                 |
@@ -59,6 +66,10 @@ scripts/plugins-status.sh
 Typical flows:
 
 ```bash
+# bring a new machine to the latest setup
+pipelines/setup.sh
+pipelines/setup.sh --apply
+
 # apply the repo to this machine
 pipelines/install.sh --apply
 

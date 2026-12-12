@@ -1,15 +1,17 @@
 {
   "$schema": "./tool.schema.json",
   "name": "example",
-  "description": "Template for a new tool. Copy this directory to tools/<name>/.",
+  "description": "Template for a new tool. Copy this directory to tools/<name>/ and set name to match the directory.",
   "install": {
-    "type": "manual",
-    "hint": "How the tool itself is installed, if relevant."
+    "type": "script",
+    "command": "pipelines/install-example.sh",
+    "hint": "Installs/updates the tool itself; replace with the real mechanism (see README)."
   },
   "sync": [
     {
       "from": "config/example.json",
-      "to": "~/.config/example/config.json"
+      "to": "~/.config/example/config.json",
+      "mode": "symlink"
     }
   ],
   "skills": {

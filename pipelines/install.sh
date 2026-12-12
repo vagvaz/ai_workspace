@@ -3,19 +3,45 @@
 #   1. link tool configs declared in tools/<name>/tool.json (.sync[])
 #   2. link vendored skills declared by each tool's .skills block
 # Dry-run by default; pass --apply to make changes.
+# --tool NAME restricts installers and linking to NAME (repeatable; also --tool=NAME).
+# No --tool flags: every tool directory.
 # Existing non-symlink targets are backed up as <target>.bak.<timestamp>.
 
+# shellcheck disable=SC1091  # lib path is derived at runtime
 source "$(dirname "${BASH_SOURCE[0]}")/lib/common.sh"
 
 APPLY=0
-case "${1:-}" in
-  --apply) APPLY=1 ;;
-  -h|--help) sed -n '2,8p' "$0"; exit 0 ;;
-  "") ;;
-  *) die "unknown argument: $1 (use --apply)" ;;
-esac
+TOOL_FILTER=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --apply) APPLY=1 ;;
+    --tool)
+      [ -n "${2:-}" ] || die "--tool needs a tool name"
+      TOOL_FILTER+=("$2")
+      shift
+      ;;
+    --tool=*)
+      [ -n "${1#--tool=}" ] || die "--tool needs a tool name"
+      TOOL_FILTER+=("${1#--tool=}")
+      ;;
+    -h|--help) sed -n '2,8p' "$0"; exit 0 ;;
+    *) die "unknown argument: $1 (use --apply or --tool NAME)" ;;
+  esac
+  shift
+done
 
 need jq
+
+# Validate an explicit selection up front so a typo never half-applies.
+if [ "${#TOOL_FILTER[@]}" -gt 0 ]; then
+  valid_tools="$(tool_names | tr '\n' ' ')"
+  for t in "${TOOL_FILTER[@]}"; do
+    case " $valid_tools " in
+      *" $t "*) ;;
+      *) die "unknown tool: $t (valid: ${valid_tools% })" ;;
+    esac
+  done
+fi
 
 STAMP="$(date +%Y%m%dT%H%M%S)"
 BACKUP_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/ai_workspace/backups/$STAMP"
@@ -62,6 +88,17 @@ link() {
 }
 
 for name in $(tool_names); do
+  if [ "${#TOOL_FILTER[@]}" -gt 0 ]; then
+    selected=0
+    for t in "${TOOL_FILTER[@]}"; do
+      if [ "$t" = "$name" ]; then
+        selected=1
+        break
+      fi
+    done
+    [ "$selected" -eq 1 ] || continue
+  fi
+
   manifest="$TOOLS_DIR/$name/tool.json"
   [ -f "$manifest" ] || { warn "$name: no tool.json, skipping"; continue; }
 
