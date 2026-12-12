@@ -1,0 +1,28 @@
+{
+  "name": "pi",
+  "description": "Pi coding agent (pi.dev, @earendil-works/pi-coding-agent) configuration.",
+  "install": {
+    "type": "script",
+    "command": "pipelines/install-pi.sh",
+    "hint": "Installs the pi CLI via npm (requires Node >= 22; see pipelines/bootstrap-dev-env.sh)."
+  },
+  "sync": [
+    {
+      "from": "config/settings.json",
+      "to": "~/.pi/agent/settings.json"
+    },
+    {
+      "from": "config/mcp.json",
+      "to": "~/.pi/agent/mcp.json"
+    },
+    {
+      "from": "config/AGENTS.md",
+      "to": "~/.pi/agent/AGENTS.md"
+    }
+  ],
+  "skills": {
+    "target": "~/.pi/agent/skills",
+    "include": ["*"],
+    "exclude": []
+  }
+}

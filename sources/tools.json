@@ -4,6 +4,14 @@
     "opencode": {
       "source": "https://github.com/sst/opencode",
       "install": "manual"
+    },
+    "t3code": {
+      "source": "https://github.com/pingdotgg/t3code",
+      "install": "https://t3.codes/install.sh"
+    },
+    "pi": {
+      "source": "https://github.com/earendil-works/pi",
+      "install": "npm install -g --ignore-scripts @earendil-works/pi-coding-agent"
     }
   }
 }

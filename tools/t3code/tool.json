@@ -1,0 +1,15 @@
+{
+  "name": "t3code",
+  "description": "T3 Code (t3) — Theo Browne's open-source control plane for coding agents. CLI config under ~/.t3/.",
+  "install": {
+    "type": "script",
+    "command": "pipelines/install-t3code.sh",
+    "hint": "Installs/updates the t3 CLI from t3.codes into ~/.local/bin."
+  },
+  "sync": [
+    {
+      "from": "config/settings.json",
+      "to": "~/.t3/userdata/settings.json"
+    }
+  ]
+}
