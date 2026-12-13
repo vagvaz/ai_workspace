@@ -1,19 +1,18 @@
 {
-  "$schema": "https://pi.dev/schemas/mcp.schema.json",
   "mcpServers": {
-    "web-forager": {
-      "command": "uvx",
-      "args": [
-        "--python",
-        ">=3.10,<3.14",
-        "web-forager",
-        "serve"
-      ],
-      "enabled": true
-    },
     "serena": {
       "url": "http://127.0.0.1:8765/sse",
-      "enabled": false
+      "lifecycle": "keep-alive",
+      "idleTimeout": 600
+    },
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest"],
+      "lifecycle": "lazy",
+      "idleTimeout": 10
     }
+  },
+  "settings": {
+    "idleTimeout": 10
   }
 }

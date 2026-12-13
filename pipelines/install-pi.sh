@@ -91,7 +91,15 @@ fi
 node_ok || { warn "pi needs Node >= $MIN_NODE_MAJOR; see pipelines/bootstrap-dev-env.sh --apply"; exit 1; }
 need npm
 
-npm install -g --ignore-scripts "${PKG}@${WANT:-latest}"
+# Prefer npm's global prefix; fall back to a user prefix when it is not
+# writable (e.g. system node in /usr on Arch/Debian).
+NPM_ARGS=(install -g --ignore-scripts)
+prefix="$(npm prefix -g 2>/dev/null || true)"
+if [ -n "$prefix" ] && [ ! -w "$prefix" ]; then
+  info "npm prefix $prefix is not writable; installing into $HOME/.local"
+  NPM_ARGS+=(--prefix "$HOME/.local")
+fi
+npm "${NPM_ARGS[@]}" "${PKG}@${WANT:-latest}"
 
 BIN="$(resolve_bin)"
 [ -n "$BIN" ] || die "install finished but pi is not runnable"
@@ -100,7 +108,8 @@ chmod +x "$BIN" 2>/dev/null || true
 new="$(installed_version)"
 [ -n "$new" ] || die "install finished but $BIN --version reported nothing"
 log "installed pi $new"
+# tolerate PATH entries with a trailing slash
 case ":$PATH:" in
-  *":$(dirname "$BIN"):"*) ;;
+  *":$(dirname "$BIN"):"*|*":$(dirname "$BIN")/:"*) ;;
   *) warn "add $(dirname "$BIN") to PATH" ;;
 esac

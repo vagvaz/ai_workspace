@@ -63,7 +63,8 @@ bash "$TMP"
 new="$(installed_version)"
 [ -n "$new" ] || die "install finished but $BIN is not runnable"
 log "installed t3 $new"
+# tolerate PATH entries with a trailing slash
 case ":$PATH:" in
-  *":$HOME/.local/bin:"*) ;;
+  *":$HOME/.local/bin:"*|*":$HOME/.local/bin/:"*) ;;
   *) warn "add $HOME/.local/bin to PATH" ;;
 esac

@@ -65,7 +65,8 @@ bash "$TMP" "${args[@]}"
 new="$(installed_version)"
 [ -n "$new" ] || die "install finished but $BIN is not runnable"
 log "installed opencode $new"
+# tolerate PATH entries with a trailing slash
 case ":$PATH:" in
-  *":$HOME/.opencode/bin:"*) ;;
+  *":$HOME/.opencode/bin:"*|*":$HOME/.opencode/bin/:"*) ;;
   *) warn "add $HOME/.opencode/bin to PATH" ;;
 esac

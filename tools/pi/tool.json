@@ -16,6 +16,10 @@
       "to": "~/.pi/agent/mcp.json"
     },
     {
+      "from": "config/models.json",
+      "to": "~/.pi/agent/models.json"
+    },
+    {
       "from": "config/AGENTS.md",
       "to": "~/.pi/agent/AGENTS.md"
     }
