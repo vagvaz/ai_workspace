@@ -21,6 +21,10 @@ The `web` profile, captured on first run and synced back into `~/.dsh/profiles/w
 | `config/profiles/web/cordis.patch.yml` | `~/.dsh/profiles/web/cordis.patch.yml` |
 | `config/profiles/web/package.json` | `~/.dsh/profiles/web/package.json`    |
 | `config/profiles/web/pnpm-workspace.yaml` | `~/.dsh/profiles/web/pnpm-workspace.yaml` |
+| `config/AGENTS.md` | `~/.dsh/AGENTS.md` |
+
+`config/AGENTS.md` is a symlink to the same `shared/AGENTS.md` the other
+tools load.
 
 Profile edits belong in `cordis.patch.yml` (the file's own comment says so):
 the root `cordis.yml` stays an empty entry list and the tree is composed from
@@ -28,6 +32,19 @@ the bundle stack in `package.json`, then the patch layer, then `--patch`
 overlays.
 
 ## Sanitized starters
+
+The captured profile carries one addition over the stock template: the
+`llm-pi-ai` provider route for OpenCode Go. It declares only
+`apiKeyEnv: OPENCODE_API_KEY`; endpoint, protocol, model catalog and the
+required session header come from the installed pi-ai catalog. The model
+default is picked in Settings, Models. No secret is stored in the repo.
+
+## Skills
+
+dsh has no SKILL.md mechanism. Its extensibility is plugins and harness
+agents configured through profile patches, so the workspace's vendored
+skills do not apply here. Add dsh plugins to the profile bundle stack when
+needed.
 
 Nothing captured yet, by design: the harness has not been run on this
 machine. Follow the standard capture rule: no API keys, tokens or

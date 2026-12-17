@@ -22,6 +22,10 @@
     {
       "from": "config/profiles/web/pnpm-workspace.yaml",
       "to": "~/.dsh/profiles/web/pnpm-workspace.yaml"
+    },
+    {
+      "from": "config/AGENTS.md",
+      "to": "~/.dsh/AGENTS.md"
     }
   ]
 }

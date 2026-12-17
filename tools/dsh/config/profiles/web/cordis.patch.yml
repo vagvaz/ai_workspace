@@ -5,3 +5,14 @@
   name: "@deepseek-ai/dsh-client-ui-settings-general"
   config:
     welcomeNoticeVersion: 2026-09-28.1
+# OpenCode Go as the model provider. The route name matches pi-ai's shipped
+# opencode-go catalog provider, so endpoint, protocol and the full Go model
+# catalog (incl. per-model reasoning compat) come from the installed catalog;
+# only the credential is declared, by environment variable. The catalog
+# provider is wrapped with the x-opencode-session header OpenCode Go requires.
+# Model default is chosen in Settings > Models.
+- id: llm-pi-ai
+  config:
+    providers:
+      opencode-go:
+        apiKeyEnv: OPENCODE_API_KEY
