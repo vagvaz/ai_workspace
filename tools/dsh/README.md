@@ -13,10 +13,19 @@ everything-is-a-plugin architecture, built on Cordis.
 
 ## Files synced
 
-None yet. Run `dsh` once, note where it writes its config, then capture the
-sanitized files here and add sync entries to `tool.json`. The docs site
-(<https://deepseek-harness.github.io/deepseek-harness/>) is the reference for
-the config layout.
+The `web` profile, captured on first run and synced back into `~/.dsh/profiles/web/`:
+
+| Repo file                        | Target                                  |
+| -------------------------------- | --------------------------------------- |
+| `config/profiles/web/cordis.yml` | `~/.dsh/profiles/web/cordis.yml`        |
+| `config/profiles/web/cordis.patch.yml` | `~/.dsh/profiles/web/cordis.patch.yml` |
+| `config/profiles/web/package.json` | `~/.dsh/profiles/web/package.json`    |
+| `config/profiles/web/pnpm-workspace.yaml` | `~/.dsh/profiles/web/pnpm-workspace.yaml` |
+
+Profile edits belong in `cordis.patch.yml` (the file's own comment says so):
+the root `cordis.yml` stays an empty entry list and the tree is composed from
+the bundle stack in `package.json`, then the patch layer, then `--patch`
+overlays.
 
 ## Sanitized starters
 
@@ -26,8 +35,10 @@ machine-specific paths; keys stay in the environment.
 
 ## Never vendor
 
-- Whatever holds provider credentials (confirm the file names on first run).
-- Session, log and cache state.
+- `~/.dsh/.credentials.yaml` — browser session secrets and device
+  credentials. Confirmed to hold live secrets.
+- `~/.dsh/.anonymous-user-id` — machine identifier.
+- `~/.dsh/storages/` and `~/.dsh/sessions/` — runtime and session state.
 - Plugin caches and node_modules.
 
 ## OpenCode Go

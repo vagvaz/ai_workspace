@@ -6,5 +6,22 @@
     "command": "pipelines/install-dsh.sh",
     "hint": "Installs/updates @deepseek-ai/dsh via npm. Developer preview: updates may break compatibility."
   },
-  "sync": []
+  "sync": [
+    {
+      "from": "config/profiles/web/cordis.yml",
+      "to": "~/.dsh/profiles/web/cordis.yml"
+    },
+    {
+      "from": "config/profiles/web/cordis.patch.yml",
+      "to": "~/.dsh/profiles/web/cordis.patch.yml"
+    },
+    {
+      "from": "config/profiles/web/package.json",
+      "to": "~/.dsh/profiles/web/package.json"
+    },
+    {
+      "from": "config/profiles/web/pnpm-workspace.yaml",
+      "to": "~/.dsh/profiles/web/pnpm-workspace.yaml"
+    }
+  ]
 }
