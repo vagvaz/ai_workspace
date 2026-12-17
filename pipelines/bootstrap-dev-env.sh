@@ -5,11 +5,11 @@
 # --check  (default) report each dependency: present/absent, version, and what
 #          --apply would install. Changes nothing and always exits 0.
 # --apply  install only what is missing or broken: package manager for
-#          git/jq/rsync/python3; nvm + LTS node when node/npm are missing or
-#          outdated; npm self-repair when only npm is unhealthy.
-#
+#          git/jq/rsync/python3 and workspace tools (uv, bubblewrap,
+#          fuse-overlayfs, socat, gitleaks; uv via official installer on
+#          apt/dnf/apk); nvm + LTS node; npm self-repair.
 # Never installs a package manager and never edits shell rc files. Sourcing
-# lines for nvm/PATH are printed for you to add yourself.
+# lines for nvm/PATH/nix hints are printed for you to add yourself.
 
 # shellcheck disable=SC1091  # lib path is derived at runtime
 source "$(dirname "${BASH_SOURCE[0]}")/lib/common.sh"
@@ -88,9 +88,17 @@ pm_install() {
 # ---------------------------------------------------------------------------
 # version probes
 # ---------------------------------------------------------------------------
+# Command name differs from the tool/package name for bubblewrap (bwrap).
+tool_bin() {
+  case "$1" in
+    bubblewrap) printf 'bwrap\n' ;;
+    *)          printf '%s\n' "$1" ;;
+  esac
+}
+
 has() {
   local b
-  b="$(command -v "$1" 2>/dev/null)" || return 1
+  b="$(command -v "$(tool_bin "$1")" 2>/dev/null)" || return 1
   [ -n "$b" ] && [ -x "$b" ]
 }
 
@@ -102,8 +110,22 @@ tool_version() {
     python3) has python3 && python3 --version 2>/dev/null | awk '{print $2}' ;;
     node)    has node && node -v 2>/dev/null | sed 's/^v//' ;;
     npm)     has npm && npm -v 2>/dev/null ;;
+    uv)      has uv && uv --version 2>/dev/null ;;
+    bubblewrap) has bubblewrap && bwrap --version 2>/dev/null ;;
+    fuse-overlayfs) has fuse-overlayfs && fuse-overlayfs --version 2>/dev/null | awk '/^fuse-overlayfs: version/ {print $3; exit}' ;;
+    socat)   has socat && socat -V 2>/dev/null | awk '/^socat version/ {print $3; exit}' ;;
+    gitleaks) has gitleaks && gitleaks version 2>/dev/null | head -1 ;;
   esac
   : # a missing tool is a normal answer, not an error
+}
+
+# True for package families where uv is not packaged and needs the official
+# astral.sh installer into ~/.local/bin.
+uv_via_script() {
+  case "$PM" in
+    apt-get|dnf|apk) return 0 ;;
+    *) return 1 ;;
+  esac
 }
 
 major_of() {
@@ -194,6 +216,21 @@ install_nvm() {
   nvm_installed || die "nvm install finished but $NVM_SH is missing"
 }
 
+# Install uv via the official astral.sh script into ~/.local/bin (no rc edits).
+install_uv_official() {
+  local url tmp dest
+  url="https://astral.sh/uv/install.sh"
+  dest="$HOME/.local/bin"
+  tmp="$(mktemp)"
+  log "install uv -> $dest via official installer"
+  fetch_to "$url" "$tmp" || { rm -f "$tmp"; die "cannot download uv installer"; }
+  mkdir -p "$dest"
+  UV_INSTALL_DIR="$dest" UV_NO_MODIFY_PATH=1 sh "$tmp" \
+    || { rm -f "$tmp"; die "uv install script failed"; }
+  rm -f "$tmp"
+  has uv || [ -x "$dest/uv" ] || die "uv install finished but $dest/uv is missing"
+}
+
 # Install nvm if needed, then LTS node. Apply mode only.
 node_via_nvm() {
   nvm_installed || install_nvm
@@ -217,7 +254,7 @@ EOF
 # ---------------------------------------------------------------------------
 # assessment
 # ---------------------------------------------------------------------------
-PKG_TOOLS="git jq rsync python3"
+PKG_TOOLS="git jq rsync python3 uv bubblewrap fuse-overlayfs socat gitleaks"
 
 missing_pkgs=""
 for t in $PKG_TOOLS; do
@@ -268,6 +305,12 @@ else
     else
       info "would install:$missing_pkgs (via $PM)"
     fi
+    case " $missing_pkgs " in
+      *" uv "*)
+        if uv_via_script; then
+          info "uv: would install via official astral.sh installer into ~/.local/bin (not in $PM repos)"
+        fi ;;
+    esac
   fi
   if [ "$ns" = "missing" ]; then
     info "would install node LTS via nvm"
@@ -281,6 +324,11 @@ else
 fi
 
 if [ "$CHECK" -eq 1 ]; then
+  if [ -n "$missing_pkgs" ] && command -v nix >/dev/null 2>&1; then
+    log ""
+    log "nix detected: pinned toolchain without system packages:"
+    log "  nix develop $ROOT#ai"
+  fi
   log ""
   log "check only: nothing changed. Re-run with --apply to install."
   exit 0
@@ -304,6 +352,11 @@ log "apply"
 if [ "$ns" = "missing" ] || [ "$ns" = "old" ] || [ "$nvs" = "missing" ]; then
   if ! nvm_installed; then need_fetch; fi
 fi
+if [ -n "$missing_pkgs" ]; then
+  case " $missing_pkgs " in
+    *" uv "*) if uv_via_script; then need_fetch; fi ;;
+  esac
+fi
 
 if [ -n "$missing_pkgs" ]; then
   [ -n "$PM" ] || die "missing tools:$missing_pkgs and no package manager detected.
@@ -312,9 +365,15 @@ Install them manually, then re-run this script:
   Fedora:        dnf install -y$missing_pkgs
   Alpine:        apk add$missing_pkgs
   Arch:          pacman -S$missing_pkgs
-  macOS:         brew install$missing_pkgs"
+  macOS:         brew install$missing_pkgs
+  uv anywhere:   curl -LsSf https://astral.sh/uv/install.sh | sh"
   for t in $PKG_TOOLS; do
-    has "$t" || pm_install "$t"
+    has "$t" && continue
+    if [ "$t" = uv ] && uv_via_script; then
+      install_uv_official
+    else
+      pm_install "$t"
+    fi
   done
 fi
 
@@ -330,14 +389,14 @@ fi
 # ---------------------------------------------------------------------------
 log ""
 log "summary"
-printf '  %-9s %-8s %s\n' TOOL STATUS DETAIL
+printf '  %-14s %-8s %s\n' TOOL STATUS DETAIL
 failed=0
 for t in $PKG_TOOLS; do
   v="$(tool_version "$t")"
   if has "$t"; then
-    printf '  %-9s %-8s %s\n' "$t" ok "${v:-version unknown}"
+    printf '  %-14s %-8s %s\n' "$t" ok "${v:-version unknown}"
   else
-    printf '  %-9s %-8s %s\n' "$t" MISSING "-"
+    printf '  %-14s %-8s %s\n' "$t" MISSING "-"
     failed=1
   fi
 done
@@ -348,26 +407,26 @@ path_mj="$(major_of "${path_v:-0}")"
 nvm_mj="$(major_of "${nvm_v:-0}")"
 
 if [ -n "$path_v" ] && [ "$path_mj" -ge "$MIN_NODE_MAJOR" ]; then
-  printf '  %-9s %-8s %s\n' node ok "$path_v"
+  printf '  %-14s %-8s %s\n' node ok "$path_v"
 elif [ -n "$nvm_v" ] && [ "$nvm_mj" -ge "$MIN_NODE_MAJOR" ]; then
-  printf '  %-9s %-8s %s\n' node ok "$nvm_v (nvm, not on PATH)"
+  printf '  %-14s %-8s %s\n' node ok "$nvm_v (nvm, not on PATH)"
 elif [ -n "$path_v" ]; then
-  printf '  %-9s %-8s %s\n' node old "$path_v (< $MIN_NODE_MAJOR)"
+  printf '  %-14s %-8s %s\n' node old "$path_v (< $MIN_NODE_MAJOR)"
   failed=1
 else
-  printf '  %-9s %-8s %s\n' node MISSING "-"
+  printf '  %-14s %-8s %s\n' node MISSING "-"
   failed=1
 fi
 
 npmv="$(tool_version npm)"
 if [ -z "$npmv" ]; then
-  printf '  %-9s %-8s %s\n' npm MISSING "-"
+  printf '  %-14s %-8s %s\n' npm MISSING "-"
   failed=1
 elif npm_broken; then
-  printf '  %-9s %-8s %s\n' npm broken "$npmv (see npm doctor)"
+  printf '  %-14s %-8s %s\n' npm broken "$npmv (see npm doctor)"
   failed=1
 else
-  printf '  %-9s %-8s %s\n' npm ok "$npmv"
+  printf '  %-14s %-8s %s\n' npm ok "$npmv"
 fi
 
 if nvm_installed; then
@@ -380,6 +439,11 @@ fi
 log ""
 if [ "$failed" -eq 1 ]; then
   warn "some tools still missing; see summary above"
+  if command -v nix >/dev/null 2>&1; then
+    log "nix is available: enter the pinned toolchain shell instead of installing"
+    log "system packages:"
+    log "  nix develop $ROOT#ai"
+  fi
   exit 1
 fi
 log "all dependencies present"

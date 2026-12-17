@@ -18,6 +18,10 @@
     {
       "from": "config/cli.json",
       "to": "~/.config/opencode/cli.json"
+    },
+    {
+      "from": "config/AGENTS.md",
+      "to": "~/.config/opencode/AGENTS.md"
     }
   ],
   "skills": {

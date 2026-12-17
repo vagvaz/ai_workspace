@@ -1,0 +1,29 @@
+{
+  "provider": "opencode-go",
+  "roles": {
+    "orchestrator": {
+      "model": "glm-5.3-flash",
+      "level": "high"
+    },
+    "oracle": {
+      "model": "deepseek-v4-pro",
+      "level": "high"
+    },
+    "explorer": {
+      "model": "deepseek-v4.1-flash",
+      "level": "low"
+    },
+    "designer": {
+      "model": "qwen3.7-plus",
+      "level": "medium"
+    },
+    "fixer": {
+      "model": "deepseek-v4.1-flash",
+      "level": "low"
+    },
+    "observer": {
+      "model": "gpt-6-luna",
+      "level": "low"
+    }
+  }
+}

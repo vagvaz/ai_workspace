@@ -12,6 +12,10 @@
     "pi": {
       "source": "https://github.com/earendil-works/pi",
       "install": "npm install -g --ignore-scripts @earendil-works/pi-coding-agent"
+    },
+    "claude": {
+      "source": "https://github.com/anthropics/claude-code",
+      "install": "curl -fsSL https://claude.ai/install.sh | bash"
     }
   }
 }

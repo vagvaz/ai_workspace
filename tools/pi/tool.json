@@ -22,6 +22,18 @@
     {
       "from": "config/AGENTS.md",
       "to": "~/.pi/agent/AGENTS.md"
+    },
+    {
+      "from": "config/profiles/profiles.json",
+      "to": "~/.pi/agent/profiles/profiles.json"
+    },
+    {
+      "from": "config/profiles/online.json",
+      "to": "~/.pi/agent/profiles/online.json"
+    },
+    {
+      "from": "config/profiles/local.json",
+      "to": "~/.pi/agent/profiles/local.json"
     }
   ],
   "skills": {

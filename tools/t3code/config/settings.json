@@ -1,5 +1,5 @@
 {
-  "mcpServers": {},
-  "disabledSkills": [],
-  "projectSettingsOverrides": {}
+  "projectSettingsFolded": true,
+  "providerDisplayNamesMigrated": true,
+  "idleCompaction": "onReturn"
 }

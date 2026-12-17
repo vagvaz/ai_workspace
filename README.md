@@ -46,6 +46,12 @@ scripts/doctor.sh
 
 # config vs installed vs npm-latest plugin versions
 scripts/plugins-status.sh
+
+# role-to-model table across opencode and pi, checked against the catalog
+scripts/roles.sh check
+
+# OpenCode Go allowance windows (rolling, weekly, monthly)
+scripts/usage.sh
 ```
 
 ## Pipelines

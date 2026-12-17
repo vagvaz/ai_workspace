@@ -1,0 +1,30 @@
+{
+  "name": "online",
+  "description": "Agents use OpenCode Go cloud models",
+  "agentOverrides": {
+    "orchestrator": {
+      "model": "opencode-go/glm-5.3-flash",
+      "thinking": "high"
+    },
+    "explorer": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "thinking": "low"
+    },
+    "oracle": {
+      "model": "opencode-go/deepseek-v4-pro",
+      "thinking": "high"
+    },
+    "designer": {
+      "model": "opencode-go/qwen3.7-plus",
+      "thinking": "medium"
+    },
+    "fixer": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "thinking": "low"
+    },
+    "observer": {
+      "model": "opencode-go/gpt-6-luna",
+      "thinking": "low"
+    }
+  }
+}

@@ -19,6 +19,16 @@ log "== fetch skills from upstream"
 log "== publish"
 "$ROOT/pipelines/publish.sh"
 
+# Plugins stay pinned to fixed versions; updates happen explicitly here.
+log "== plugin update"
+if command -v opencode >/dev/null 2>&1; then
+  opencode plugin update
+elif [ -x "$HOME/.opencode/bin/opencode" ]; then
+  "$HOME/.opencode/bin/opencode" plugin update
+else
+  warn "opencode not found; skipping plugin update"
+fi
+
 log "== doctor"
 "$ROOT/scripts/doctor.sh" || true
 

@@ -14,12 +14,32 @@ pipelines/bootstrap-dev-env.sh --apply   # install what is missing or broken
   20 minimum), `npm` (presence + `npm doctor`), and the package manager
   (`apt-get`, `dnf`, `apk`, `pacman`, or `brew` on macOS).
 - Installs missing packages with that manager; never installs a package
-  manager itself — with none detected it prints per-OS manual commands and
+  manager itself. With none detected it prints per-OS manual commands and
   exits non-zero.
 - Installs node when missing, older than major 20, or npm absent: `nvm` at
   `~/.nvm` if present, else the official nvm installer then `nvm install
   --lts`. If only npm is unhealthy it runs `npm install -g npm@latest`.
 - Changes nothing on a satisfied machine.
+
+## Workspace tools
+
+Also checked and installed: `uv` (serena / web-forager MCP via `uvx`),
+`bubblewrap` (binary `bwrap`; capwrap, Claude Code sandbox), `fuse-overlayfs`
+(capwrap), `socat` (Claude Code sandbox), `gitleaks` (secret scanning). All
+map to packages on `pacman`, `brew`, `apt`, `dnf`, `apk`, except `uv`, absent
+from apt/dnf/apk repos: there `--apply` runs the official installer
+`https://astral.sh/uv/install.sh` into `~/.local/bin` (no rc edits); `--check`
+reports only. If a tool stays missing and `nix` is present, the script prints
+the flake shell command instead of failing silently.
+
+## Nix fallback (old machines)
+
+`flake.nix` pins a base toolchain (`bash jq python3 rsync curl git gnupg
+nodejs uv bubblewrap fuse-overlayfs socat gitleaks gh`) on `nixos-25.05`.
+Run `nix develop` from the repo root for the `ai` devShell (also default),
+or `nix develop .#ai`. Prefer it when distro packages are too old or `uv` is
+unavailable. AI CLIs come from the repo pipelines, not nix; the shell supplies
+base tools only.
 
 ## bash, not zsh
 
@@ -31,10 +51,9 @@ Scripts are `bash` with `set -euo pipefail`, sourced from
 
 `npm view node` is not used to guess LTS. Rules are explicit: node major below
 20, node missing, or npm missing → nvm LTS; npm present but structurally broken
-→ npm self-repair. Version and registry errors from `npm doctor` are ignored,
-so offline machines are not misreported as broken.
+→ npm self-repair. `npm doctor` version and registry errors are ignored, so
+offline machines are not misreported as broken.
 
 The script never appends to shell config. If node/npm came from nvm it prints
-the exact `NVM_DIR` / `nvm.sh` lines to add yourself and marks the summary
-"nvm, not on PATH". Afterwards re-run `--check`, then
-`pipelines/install.sh --apply` to link tool configs.
+the exact `NVM_DIR` / `nvm.sh` lines to add and marks the summary "nvm, not
+on PATH". Afterwards re-run `--check`, then `pipelines/install.sh --apply`.

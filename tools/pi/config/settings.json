@@ -14,27 +14,23 @@
   "subagents": {
     "agentOverrides": {
       "explorer": {
-        "model": "opencode-go/deepseek-v4-flash",
+        "model": "opencode-go/deepseek-v4.1-flash",
         "thinking": "low"
       },
       "oracle": {
         "model": "opencode-go/deepseek-v4-pro",
         "thinking": "high"
       },
-      "librarian": {
-        "model": "opencode-go/deepseek-v4-flash",
-        "thinking": "low"
-      },
       "designer": {
         "model": "opencode-go/qwen3.7-plus",
         "thinking": "medium"
       },
       "fixer": {
-        "model": "opencode-go/deepseek-v4-flash",
+        "model": "opencode-go/deepseek-v4.1-flash",
         "thinking": "low"
       },
       "observer": {
-        "model": "opencode-go/qwen3.7-plus",
+        "model": "opencode-go/gpt-6-luna",
         "thinking": "low"
       }
     }
@@ -43,11 +39,5 @@
   "defaultModel": "opencode-go/glm-5.3-flash",
   "defaultThinkingLevel": "medium",
   "theme": "tokyonight",
-  "hideThinkingBlock": false,
-  "providers": {
-    "opencode-go": {
-      "baseUrl": "https://opencode.ai/zen/go/v1",
-      "apiKey": "OPENCODE_API_KEY"
-    }
-  }
+  "hideThinkingBlock": false
 }
