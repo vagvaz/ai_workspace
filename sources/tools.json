@@ -16,6 +16,10 @@
     "claude": {
       "source": "https://github.com/anthropics/claude-code",
       "install": "curl -fsSL https://claude.ai/install.sh | bash"
+    },
+    "dsh": {
+      "source": "https://github.com/deepseek-ai/deepseek-harness",
+      "install": "npm install -g @deepseek-ai/dsh"
     }
   }
 }

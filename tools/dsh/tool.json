@@ -1,0 +1,10 @@
+{
+  "name": "dsh",
+  "description": "DeepSeek Harness (dsh) — plugin-based agent harness, developer preview.",
+  "install": {
+    "type": "script",
+    "command": "pipelines/install-dsh.sh",
+    "hint": "Installs/updates @deepseek-ai/dsh via npm. Developer preview: updates may break compatibility."
+  },
+  "sync": []
+}
