@@ -34,10 +34,11 @@ the flake shell command instead of failing silently.
 
 ## Nix fallback (old machines)
 
-`flake.nix` pins a base toolchain (`bash jq python3 rsync curl git gnupg
-nodejs uv bubblewrap fuse-overlayfs socat gitleaks gh`) on `nixos-25.05`.
-Run `nix develop` from the repo root for the `ai` devShell (also default),
-or `nix develop .#ai`. Prefer it when distro packages are too old or `uv` is
+`flake.nix` pins the base toolchain (`bash jq python3 rsync curl git gnupg uv
+bubblewrap fuse-overlayfs socat gitleaks gh`) on `nixos-25.05` and provides
+Node 26 from a separately pinned `nixos-unstable` input for DSH compatibility.
+Run `nix develop` from the repo root for the `ai` devShell (also default), or
+`nix develop .#ai`. Prefer it when distro packages are too old or `uv` is
 unavailable. AI CLIs come from the repo pipelines, not nix; the shell supplies
 base tools only.
 

@@ -7,37 +7,45 @@
   # the base tools the workspace scripts expect on PATH.
   #
   # nixpkgs pinned to the nixos-25.05 stable branch: a well-established
-  # release with all needed packages (incl. uv, bubblewrap, fuse-overlayfs,
-  # socat, gitleaks, recent LTS nodejs) and long-term binary cache support.
+  # release with the base packages and long-term binary cache support.
+  # Node 26 comes from a separately pinned nixos-unstable input because dsh
+  # requires Node >= 26.13.
   description = "AI workspace dev shell (pinned base toolchain)";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
+    nixpkgs-node26.url = "github:NixOS/nixpkgs/nixos-unstable";
+  };
 
-  outputs = { self, nixpkgs }:
+  outputs = { self, nixpkgs, nixpkgs-node26 }:
     let
       systems = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
       forAllSystems = f:
-        nixpkgs.lib.genAttrs systems (system: f (import nixpkgs { inherit system; }));
+        nixpkgs.lib.genAttrs systems (system:
+          f
+            (import nixpkgs { inherit system; })
+            (import nixpkgs-node26 { inherit system; }));
     in {
-      devShells = forAllSystems (pkgs:
+      devShells = forAllSystems (pkgs: nodePkgs:
         let
           shell = pkgs.mkShell {
-            packages = with pkgs; [
-              bash
-              jq
-              python3
-              rsync
-              curl
-              git
-              gnupg
-              nodejs
-              uv
-              bubblewrap
-              fuse-overlayfs
-              socat
-              gitleaks
-              gh
-            ];
+            packages =
+              (with pkgs; [
+                bash
+                jq
+                python3
+                rsync
+                curl
+                git
+                gnupg
+                uv
+                bubblewrap
+                fuse-overlayfs
+                socat
+                gitleaks
+                gh
+              ])
+              ++ [ nodePkgs.nodejs_26 ];
           };
         in {
           ai = shell;

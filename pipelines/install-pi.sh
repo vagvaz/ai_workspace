@@ -34,6 +34,7 @@ resolve_bin() {
   for b in "$HOME/.pi/agent/bin/pi" "$(command -v pi 2>/dev/null || true)"; do
     [ -n "$b" ] && [ -x "$b" ] && { printf '%s\n' "$b"; return 0; }
   done
+  return 0
 }
 BIN="$(resolve_bin)"
 
