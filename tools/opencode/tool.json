@@ -8,6 +8,10 @@
   },
   "sync": [
     {
+      "from": "config/config.json",
+      "to": "~/.config/opencode/config.json"
+    },
+    {
       "from": "config/opencode.json",
       "to": "~/.config/opencode/opencode.json"
     },

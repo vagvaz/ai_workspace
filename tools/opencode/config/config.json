@@ -1,0 +1,33 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "@ai-sdk/openai-compatible": {
+      "name": "ollama",
+      "options": {
+        "baseURL": "{env:OLLAMA_BASE_URL}"
+      },
+      "models": {
+        "qwen3-coder-next": {
+          "name": "qwen3-coder-next",
+          "options": {
+            "reasoningEffort": "none",
+            "textVerbosity": "low",
+            "reasoningSummary": "auto"
+          }
+        },
+        "qwen3.6": {
+          "name": "qwen3.6"
+        },
+        "qwen3.8": {
+          "name": "qwen3.8"
+        },
+        "qwen4:35b-a3b": {
+          "name": "qwen4:35b-a3b"
+        },
+        "gemma4:26b": {
+          "name": "gemma4:26b"
+        }
+      }
+    }
+  }
+}

@@ -10,7 +10,10 @@
       },
       "models": [
         { "id": "qwen3.6", "reasoning": true },
-        { "id": "qwen3-coder-next", "reasoning": true }
+        { "id": "qwen3-coder-next", "reasoning": true },
+        { "id": "qwen3.8", "reasoning": true },
+        { "id": "qwen4:35b-a3b", "reasoning": true },
+        { "id": "gemma4:26b", "reasoning": true }
       ]
     }
   }

@@ -57,6 +57,66 @@
         "mcps": []
       }
     },
+    "local": {
+      "orchestrator": {
+        "model": "ollama/qwen3.6",
+        "variant": "code-medium",
+        "temperature": 0.15,
+        "skills": [],
+        "mcps": [
+          "context7",
+          "serena",
+          "web-forager"
+        ]
+      },
+      "oracle": {
+        "model": "ollama/qwen3-coder-next",
+        "variant": "oracle-low",
+        "temperature": 0.1,
+        "skills": [],
+        "mcps": []
+      },
+      "explorer": {
+        "model": "ollama/qwen3-coder-next",
+        "variant": "oracle-low",
+        "temperature": 0.1,
+        "skills": [],
+        "mcps": []
+      },
+      "librarian": {
+        "model": "ollama/qwen3.6",
+        "variant": "code-low",
+        "temperature": 0.1,
+        "skills": [],
+        "mcps": [
+          "context7",
+          "web-forager"
+        ]
+      },
+      "designer": {
+        "model": "ollama/qwen3.6",
+        "variant": "design_medium",
+        "temperature": 0.25,
+        "skills": [
+          "frontend-design"
+        ],
+        "mcps": []
+      },
+      "fixer": {
+        "model": "ollama/qwen3.6",
+        "variant": "code-low",
+        "temperature": 0.12,
+        "skills": [],
+        "mcps": []
+      },
+      "observer": {
+        "model": "ollama/qwen3.6",
+        "variant": "code-low",
+        "temperature": 0.12,
+        "skills": [],
+        "mcps": []
+      }
+    },
     "go-max": {
       "extends": "custom",
       "orchestrator": {
