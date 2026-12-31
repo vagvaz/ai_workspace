@@ -16,6 +16,42 @@
       "disabled": true
     }
   },
+  "providers": {
+    "ollama": {
+      "name": "Ollama (local)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "${OLLAMA_BASE_URL}"
+      },
+      "models": {
+        "qwen3-coder-next": {
+          "name": "qwen3-coder-next",
+          "capabilities": { "reasoning": { "supported": true } },
+          "limit": { "context": 262144 }
+        },
+        "qwen3.6": {
+          "name": "qwen3.6",
+          "capabilities": { "reasoning": { "supported": true } },
+          "limit": { "context": 262144 }
+        },
+        "qwen3.8": {
+          "name": "qwen3.8",
+          "capabilities": { "reasoning": { "supported": true } },
+          "limit": { "context": 262144 }
+        },
+        "qwen4:35b-a3b": {
+          "name": "qwen4:35b-a3b",
+          "capabilities": { "reasoning": { "supported": true } },
+          "limit": { "context": 1048576 }
+        },
+        "gemma4:26b": {
+          "name": "gemma4:26b",
+          "capabilities": { "reasoning": { "supported": true } },
+          "limit": { "context": 262144 }
+        }
+      }
+    }
+  },
   "mcp": {
     "servers": {
       "web-forager": {
