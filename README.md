@@ -27,7 +27,9 @@ parsed with `jq`.
 `git`, `jq`, `python3`, `rsync`, `sha256sum`.
 
 Missing or outdated (npm/nvm included)? `pipelines/bootstrap-dev-env.sh`
-checks and, with `--apply`, installs them. See `docs/DEVENV.md`.
+checks and, with `--apply`, installs them. On machines where distro packages
+are stale, `nix develop` supplies the base tools and every CLI; see
+`docs/DEVENV.md`.
 
 ## Quickstart
 
@@ -52,6 +54,9 @@ scripts/roles.sh check
 
 # OpenCode Go allowance windows (rolling, weekly, monthly)
 scripts/usage.sh
+
+# t3 headless on LAN + Tailscale Serve HTTPS (defaults: 3773 / 8443)
+scripts/t3-headless.sh
 ```
 
 ## Pipelines

@@ -32,15 +32,24 @@ from apt/dnf/apk repos: there `--apply` runs the official installer
 reports only. If a tool stays missing and `nix` is present, the script prints
 the flake shell command instead of failing silently.
 
-## Nix fallback (old machines)
+## Nix shell and CLI packages
 
 `flake.nix` pins the base toolchain (`bash jq python3 rsync curl git gnupg uv
-bubblewrap fuse-overlayfs socat gitleaks gh`) on `nixos-25.05` and provides
-Node 26 from a separately pinned `nixos-unstable` input for DSH compatibility.
+bubblewrap fuse-overlayfs socat gitleaks gh`) on `nixos-25.05`. Node 26 and
+the nixpkgs CLI packages (`claude-code`, `pi`) come from a separately pinned
+`nixos-unstable` input (claude-code is unfree, so that import allows unfree).
+`opencode`, `t3code`, and `dsh` are packaged in the flake from their published
+release artifacts; the dsh npm lockfile lives under `nix/dsh/`.
+
 Run `nix develop` from the repo root for the `ai` devShell (also default), or
-`nix develop .#ai`. Prefer it when distro packages are too old or `uv` is
-unavailable. AI CLIs come from the repo pipelines, not nix; the shell supplies
-base tools only.
+`nix develop .#ai`. It puts the base tools and every CLI (`claude`,
+`opencode`, `pi`, `t3`, `dsh`) on PATH. Prefer it when distro packages are too
+old or `uv` is unavailable.
+
+The clis are also exposed as packages: `.#claude-code`, `.#opencode`, `.#pi`,
+`.#t3code`, `.#dsh`, and `.#default` (alias `.#ai-workspace-clis`) combining
+all of them. Deploy them into a user profile with `nix profile install .`.
+The pipelines remain the fallback for machines without nix.
 
 ## bash, not zsh
 

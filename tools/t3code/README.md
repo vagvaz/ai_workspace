@@ -43,6 +43,28 @@ t3 has no first-party user skills directory. It loads skills from the
 underlying agents' own config (e.g. `~/.claude`), so `tool.json` deliberately
 has **no** `skills` block.
 
+## Headless serve (LAN + Tailscale Serve)
+
+`scripts/t3-headless.sh` starts `t3 serve` without a browser, accepts LAN and
+tailnet connections (`--lan`), configures Tailscale Serve HTTPS, and runs
+`t3 pair --tailscale` to print a pairing QR code. Ctrl-C stops the server.
+Both ports are configurable; they must differ.
+
+```bash
+scripts/t3-headless.sh                          # T3 3773, Tailscale HTTPS 8443
+scripts/t3-headless.sh --port 4000 --tailscale-port 9443
+T3_PORT=4000 T3_TAILSCALE_PORT=9443 scripts/t3-headless.sh
+scripts/t3-headless.sh --no-pair                # skip the extra pairing code
+scripts/t3-headless.sh --cwd ~/Projects/foo     # working dir for sessions
+```
+
+The underlying commands are:
+
+```bash
+t3 serve --no-browser --lan --tailscale-serve --tailscale-serve-port 8443 --port 3773
+t3 pair --tailscale --tailscale-serve-port 8443
+```
+
 ## Per-project config
 
 Each project can carry a `t3.json` in its root. Those are per-project files;
